@@ -1,0 +1,71 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site1.master.cs" Inherits="WebApplication1.Site1" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title></title>
+    <link href="style.css" rel="stylesheet" type="text/css" />
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+        <div>
+            <h1>The evolution of video game graphics</h1>
+            <table class="nav-table">
+                <tr>
+                    <th><a href="Homepage.aspx">Homepage</a></th>
+                    <%
+                    if (Session["FullName"] == null || Session["FullName"].ToString() == "")
+                    {
+                    %>
+                        <th><a href="Login.aspx">Login</a></th>
+                        <th><a href="Register.aspx">Register</a></th>
+                    <%
+                    }
+                    else
+                    {
+                    %>
+                        <th><a href="Logout.aspx">Logout</a></th>
+                    <%
+                    }
+                    %>
+                    <th><a href="2D Graphics.aspx">2D Graphics</a></th>
+                    <th><a href="3D Graphics.aspx">3D Graphics</a></th>
+                    <th><a href="Gallery.aspx">Gallery</a></th>
+                    <%-- בדיקה האם המשתמש הוא מנהל כדי להציג קישורים נוספים --%>
+                    <% if (Session["Admin"] != null && (bool)Session["Admin"] == true) { %>
+                        <th><a href="AdminHome.aspx">דף הבית מנהל</a></th>
+                    <% } %>
+                    <td>
+                    <%
+                    Response.Write("There are " + Application["counter"] + " login users in the site");
+                    %>
+                    </td>
+                    <td style="color:red;">
+                        <%
+                            if (Session["FullName"]==null || Session["FullName"].ToString()=="")
+                            {
+                                Response.Write("שלום אורח");
+
+                            }
+                            else 
+                            {
+                                Response.Write(" שלום " + Session["FullName"]);
+           
+                            }
+
+
+                            %>
+                    </td>
+
+                </tr>
+            </table>
+
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+    <h2>creators copyright: ido lichterman
+    </h2>
+</body>
+</html>
